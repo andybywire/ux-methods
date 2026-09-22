@@ -53,7 +53,9 @@ jobs:
       - name: Package dist + package.json for deploy
         run: |
           cd astro
-          tar czf ../astro-preview-artifact.tar.gz dist package.json
+          # ecosystem.config.cjs travels with the build: `pm2 startOrRestart`
+          # below reads it on the droplet, and it is not in node_modules or dist.
+          tar czf ../astro-preview-artifact.tar.gz dist package.json ecosystem.config.cjs
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
@@ -100,7 +102,15 @@ jobs:
             # Load nvm / pm2
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-            nvm use 20 >/dev/null 2>&1 || true
+            # `nvm use default`, not a pinned version. This said `nvm use 20 || true`
+            # and Node 20 was removed from the droplet on 2026-09-21 — so the
+            # command failed, `|| true` swallowed it, and the app ran on whatever
+            # nvm's default happened to be. It produced the right answer by
+            # accident, and told anyone reading it the wrong one.
+            #
+            # No `|| true`: with `set -e`, failing to select a runtime should stop
+            # the deploy rather than let it proceed on an unknown one.
+            nvm use default
 
             cd /var/www/uxm-preview
             mkdir -p astro
@@ -119,7 +129,16 @@ jobs:
             export SANITY_API_READ_TOKEN="$PREVIEW_SANITY_API_READ_TOKEN"
             export KG_AUTH="$KG_AUTH"
 
-            echo ">>> Restarting PM2 app..."
-            pm2 restart uxm-preview --update-env
+            # `startOrRestart`, not `restart`. `restart` addresses an app that must
+            # already be registered and ERRORS when it is not — under `set -e`, and
+            # after the rm -rf above has already removed dist and node_modules. That
+            # is how a deploy deletes an app's files and then fails to start it.
+            #
+            # Found empty on 2026-09-21 after ~5 weeks of 502s, with `pm2 startup`
+            # configured and a valid dump on disk: a startup unit only fires at boot
+            # and the droplet had not rebooted in 42 weeks. This verb would have
+            # repaired it on the next deploy.
+            echo ">>> Starting or restarting PM2 app..."
+            pm2 startOrRestart ecosystem.config.cjs --update-env
 
             echo ">>> Deployment complete."
