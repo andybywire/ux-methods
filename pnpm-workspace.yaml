@@ -1,7 +1,8 @@
 packages:
   - studio
-  - eleventy
   - astro
   - graph
-onlyBuiltDependencies:
-  - '*'
+allowBuilds:
+  esbuild: true
+  re2: true
+  sharp: true
