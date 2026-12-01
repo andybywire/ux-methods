@@ -45,7 +45,7 @@ export default defineType({
           type: 'reference',
           to: [{ type: 'skosConcept' }],
           options: {
-            filter: schemeFilter({ schemeId: '693450'}),
+            filter: schemeFilter({ schemeId: '693450', browseOnly: true}),
           },
         },
       ],
