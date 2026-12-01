@@ -112,6 +112,24 @@ jobs:
             # the deploy rather than let it proceed on an unknown one.
             nvm use default
 
+            # pnpm is not installed for nvm's default Node, so the `pnpm install`
+            # below died with "command not found" — after the rm -rf had already
+            # removed dist and node_modules. Pinning the runtime above made the
+            # Node selection honest and surfaced that pnpm had only ever been
+            # reachable by accident, through whatever Node the shell started on.
+            #
+            # Corepack ships with Node, so activating it here survives a future
+            # `nvm install` in a way that a global `npm i -g pnpm` would not.
+            # Version matches the pin used by CI and graph/package.json.
+            corepack enable pnpm
+            corepack prepare pnpm@10.11.0 --activate
+
+            # Prove the toolchain resolves BEFORE the destructive step below.
+            # Under `set -e` this turns a missing pnpm into a deploy that fails
+            # with the app still running, rather than one that deletes the app's
+            # files and only then discovers it cannot reinstall them.
+            pnpm --version
+
             cd /var/www/uxm-preview
             mkdir -p astro
 
