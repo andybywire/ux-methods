@@ -45,18 +45,12 @@ export default defineType({
           type: 'reference',
           to: [{ type: 'skosConcept' }],
           options: {
-            filter: schemeFilter({ schemeId: '693450', browseOnly: true}),
+            filter: schemeFilter({ schemeId: '693450'}),
           },
         },
       ],
       components: {
-        // field: ArrayHierarchyInput
-        field: (props: ArrayFieldProps) => <ArrayHierarchyInput
-          {...props}
-          semanticSearch={{
-            fieldReferences: ['title', 'metaDescription'],
-            maxResults: 4,
-          }} />
+        field: ArrayHierarchyInput
       },
     }),
     defineField({
