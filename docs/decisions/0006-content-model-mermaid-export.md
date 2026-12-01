@@ -2,7 +2,7 @@
 
 **Status:** accepted
 
-**Supersedes:** ADR 0005 — Content-model export from Sanity schemas (lives on branch [`archive/content-model-rdf`](https://github.com/) only; never merged to `main`).
+**Supersedes:** ADR 0005 — Content-model export from Sanity schemas. It was never merged to `main`; it lived on the branch `archive/content-model-rdf`, which was deleted on 2026-11-30 (commit `de916bca`).
 
 > **Amended (2026-06-11):** the in-repo CLI this ADR describes — and the committed `docs/content-model.md` it generated — have been **retired**. The Mermaid `classDiagram` content model now lives solely in the published Studio plugin [`sanity-plugin-mermaid-content-model`](https://github.com/andybywire/sanity-plugin-mermaid-content-model) ([ADR 0007](0007-content-model-plugin-architecture.md)), which reads the fully-composed workspace schema via `useSchema()` and renders in-Studio — escaping the "plugin-contributed types are invisible" limitation this ADR documents under "Generator." **The vocabulary-mapping contract below remains authoritative** — it is the spec the plugin implements, now mirrored in the plugin's own `docs/architecture.md`. The CLI-specific parts (the "Generator" section, the committed-artefact / drift-tracking framing, and the "CLI is the reference implementation, two copies pinned by duplicated tests" arrangement in ADR 0007) are now historical: the plugin is the sole implementation.
 
@@ -19,7 +19,7 @@ ADR 0005 attempted this as an OWL/RDFS export aimed at Protégé. In practice, R
 
 Mermaid's `classDiagram` syntax is purpose-built for exactly this structural-visualisation job. Stereotypes mark the document/object distinction, composition diamonds mark embedded objects, association arrows mark references, cardinality sits on the lines, and `classDef` styles each stereotype distinctly.
 
-The RDF exploration is preserved on `archive/content-model-rdf` (including ADR 0005 itself); this ADR does not delete that work, it reframes the problem.
+This ADR reframes the problem rather than disputing the RDF work on its own terms. That exploration — including ADR 0005 itself — was kept on `archive/content-model-rdf` until 2026-11-30, when the branch was removed in a branch cleanup. The reasoning worth keeping is recorded above.
 
 ## Decision
 
@@ -137,5 +137,5 @@ Mermaid `classDiagram` does not support `subgraph`. The Miro mockup's "Core Reso
 - The content model lives in `docs/`, not `graph/build/`, because the file is itself an authored artefact whose history matters. It is **not** treated as disposable, even though it is generated; regenerating overwrites the working copy, and the git diff is the point.
 - Sanity schema edits require re-running the exporter to keep `docs/content-model.md` honest. A drift between schema and committed diagram is detectable in PR review.
 - This artefact sits **parallel to** the three KG layers in [ADR 0001](0001-three-layer-kg-separation.md), not inside any of them. It does not participate in inference, is not pushed to Fuseki, and is not imported into `workspace.ttl`.
-- Field-name collisions across document types (e.g. `documentation.body` as Portable Text vs `newsletter.body` as plain string — surfaced by the RDF generator on the archive branch) disappear structurally in this approach, because Mermaid does not unify fields across classes; each class shows its own field set. The walker still emits a warning to `model.warnings` when a name reuse with differing types is detected, so the modeling smell is visible even though the diagram itself remains valid.
-- ADR 0005 is superseded but not deleted. The branch `archive/content-model-rdf` retains the original ADR, generator, and namespace decisions for reference.
+- Field-name collisions across document types (e.g. `documentation.body` as Portable Text vs `newsletter.body` as plain string — surfaced by the RDF generator described in ADR 0005) disappear structurally in this approach, because Mermaid does not unify fields across classes; each class shows its own field set. The walker still emits a warning to `model.warnings` when a name reuse with differing types is detected, so the modeling smell is visible even though the diagram itself remains valid.
+- ADR 0005 is superseded, and the branch that held it is gone. `archive/content-model-rdf` — carrying the original ADR, its generator, and the namespace decisions — was deleted on 2026-11-30; the commit was `de916bca`. Nothing else in the repo retains that code, so the account in this ADR is now the record of what was tried and why it was set aside.
