@@ -1,5 +1,6 @@
 import {UrlInputProps, useFormValue, useClient} from 'sanity'
-import {Button, Box, Text, Spinner, Card, Flex, useToast} from '@sanity/ui'
+import {Button, Box, Text, Spinner, Card, Flex} from '@sanity/ui'
+import {useToast} from '@sanity/ui/toast'
 
 type Props = UrlInputProps & {
   metaPath?: string[] // the path of the `ldMetadata` object

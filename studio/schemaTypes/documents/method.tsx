@@ -46,14 +46,6 @@ export default defineType({
           to: [{ type: 'skosConcept' }],
           options: {
             filter: schemeFilter({ schemeId: '693450', browseOnly: true}),
-            // aiAssist:{
-            //   embeddingsIndex: 'io-taxonomy',
-            // },
-            // embeddingsIndex: {
-            //   indexName: 'io-taxonomy',
-            //   maxResults: 10,
-            //   searchMode: 'embeddings'
-            // }
           },
         },
       ],
@@ -61,10 +53,9 @@ export default defineType({
         // field: ArrayHierarchyInput
         field: (props: ArrayFieldProps) => <ArrayHierarchyInput
           {...props}
-          embeddingsIndex={{
-            "indexName": "io-taxonomy",
-            "fieldReferences": ["title", "metaDescription"],
-            "maxResults": 4,
+          semanticSearch={{
+            fieldReferences: ['title', 'metaDescription'],
+            maxResults: 4,
           }} />
       },
     }),
@@ -141,11 +132,6 @@ export default defineType({
             aiAssist: {
               embeddingsIndex: 'io-taxonomy',
             },
-            embeddingsIndex: {
-              indexName: 'io-taxonomy',
-              maxResults: 10,
-              searchMode: 'embeddings'
-            }
           },
         },
       ],
@@ -165,11 +151,6 @@ export default defineType({
             aiAssist: {
               embeddingsIndex: 'io-taxonomy',
             },
-            embeddingsIndex: {
-              indexName: 'io-taxonomy',
-              maxResults: 10,
-              searchMode: 'embeddings'
-            }
           },
         },
       ],

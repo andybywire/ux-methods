@@ -40,23 +40,14 @@ export default defineType({
       options: {
         filter: schemeFilter({ schemeId: schemeIdWithTop, expanded: false }),
         disableNew: true,
-        // aiAssist:{
-        //   embeddingsIndex: 'io-taxonomy',
-        // },
-        // embeddingsIndex: {
-        //   indexName: 'io-taxonomy',
-        //   maxResults: 10,
-        //   searchMode: 'embeddings'
-        // }
       },
       components: {
         // field: ReferenceHierarchyInput
         field: (props: ObjectFieldProps<Reference>) => <ReferenceHierarchyInput
           {...props}
-          embeddingsIndex={{
-            "indexName": "io-taxonomy",
-            "fieldReferences": ["title", "metaDescription"],
-            "maxResults": 4,
+          semanticSearch={{
+            fieldReferences: ['title', 'metaDescription'],
+            maxResults: 4,
           }} />
       },
     }),
@@ -117,10 +108,9 @@ export default defineType({
         // field: ArrayHierarchyInput
         field: (props: ArrayFieldProps) => <ArrayHierarchyInput
           {...props}
-          embeddingsIndex={{
-            "indexName": "io-taxonomy",
-            "fieldReferences": ["title", "metaDescription"],
-            "maxResults": 4,
+          semanticSearch={{
+            fieldReferences: ['title', 'metaDescription'],
+            maxResults: 4,
           }} />
       },
     }),
@@ -142,10 +132,9 @@ export default defineType({
         // field: ArrayHierarchyInput 
         field: (props: ArrayFieldProps) => <ArrayHierarchyInput
           {...props}
-          embeddingsIndex={{
-            "indexName": "io-taxonomy",
-            "fieldReferences": ["title", "metaDescription"],
-            "maxResults": 4,
+          semanticSearch={{
+            fieldReferences: ['title', 'metaDescription'],
+            maxResults: 4,
           }} />
       },
     }),

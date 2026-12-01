@@ -5,11 +5,11 @@ import {RiSettings4Line} from 'react-icons/ri'
 import type {StructureBuilder} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {taxonomyManager} from 'sanity-plugin-taxonomy-manager'
-import {BulkDelete} from 'sanity-plugin-bulk-delete'
 import {schemaTypes} from './schemaTypes'
-import {embeddingsIndexDashboard, embeddingsIndexReferenceInput} from '@sanity/embeddings-index-ui'
 import {assist} from '@sanity/assist'
-import {RobotIcon, TokenIcon, TagsIcon} from '@sanity/icons'
+import {RobotIcon} from '@sanity/icons/Robot'
+import {TagsIcon} from '@sanity/icons/Tags'
+import {TokenIcon} from '@sanity/icons/Token'
 import {RiBubbleChartFill} from 'react-icons/ri'
 import {NodeTree} from './static/NodeTree'
 import {presentationTool} from 'sanity/presentation'
@@ -100,8 +100,6 @@ export default defineConfig([
           regenUi: true,
         }
       }),
-      embeddingsIndexDashboard(),
-      embeddingsIndexReferenceInput(),
       assist(),
       richTablePlugin({}),
       mermaidContentModel(),
@@ -138,7 +136,6 @@ export default defineConfig([
       taxonomyManager({
         baseUri: 'https://uxmethods.org/',
       }),
-      embeddingsIndexDashboard(),
       assist(),
       richTablePlugin({}),
     ],
@@ -178,12 +175,6 @@ export default defineConfig([
           pattern: '0123456789',
           regenUi: true,
         }
-      }),
-      embeddingsIndexDashboard(),
-      embeddingsIndexReferenceInput(),
-      BulkDelete({
-        schemaTypes: schemaTypes, // Pass your schema types here
-        // roles: ['administrator', 'editor'], // Optionally restrict to specific roles
       }),
       assist(),
       richTablePlugin({}),

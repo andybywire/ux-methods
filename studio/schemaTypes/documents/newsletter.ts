@@ -32,16 +32,6 @@ export default defineType({
         {
           type: 'reference',
           to: [{type: 'resource'}],
-          options: {
-            aiAssist:{
-              embeddingsIndex: 'external-resources',
-            },
-            embeddingsIndex: {
-              indexName: 'external-resources',
-              maxResults: 10,
-              searchMode: 'embeddings'
-            }
-          },
         },
       ],
     }),
